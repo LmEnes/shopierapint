@@ -1,0 +1,117 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">
+        <button type="submit" form="form-shopier-settings" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-save"></i></button>
+        <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+      <ul class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+        <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_edit }}</h3>
+      </div>
+      <div class="panel-body">
+        <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-shopier-settings" class="form-horizontal">
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="shopier_api_key">{{ entry_vendor }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="payment_shopier_api_key" value="{{ payment_shopier_api_key }}" id="shopier_api_key" class="form-control" />
+              {{ description_access_shopier }}
+              {% if error_api_key %}
+              <div class="text-danger">{{ error_api_key }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="shopier_secret">{{ entry_secret_key }}</label>
+            <div class="col-sm-10">
+              <input type="password" name="payment_shopier_secret" value="{{ payment_shopier_secret }}" id="shopier_secret" class="form-control" />
+              {{ description_access_shopier }}
+              {% if error_secret %}
+              <div class="text-danger">{{ error_secret }}</div>
+              {% endif %}
+            </div>
+          </div>
+         <div class="form-group required">
+            <label class="col-sm-2 control-label" for="shopier_payment_url">{{ entry_payment_url }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="payment_shopier_payment_url" value="{{ payment_shopier_payment_url }}" id="shopier_payment_url" class="form-control" />
+              {{ description_response_url }}
+              {% if error_payment_url %}
+              <div class="text-danger">{{ error_payment_url }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label" for="shopier_website_index">{{ entry_website_index }}</label>
+            <div class="col-sm-10">
+              <select name="payment_shopier_website_index" id="shopier_website_index" class="form-control">
+                <option value="1" {% if payment_shopier_website_index == 1 %} selected="selected" {% endif %}>1</option>
+                  <option value="2" {% if payment_shopier_website_index == 2 %} selected="selected" {% endif %}>2</option>
+                  <option value="3" {% if payment_shopier_website_index == 3 %} selected="selected" {% endif %}>3</option>
+                  <option value="4" {% if payment_shopier_website_index == 4 %} selected="selected" {% endif %}>4</option>
+                  <option value="5" {% if payment_shopier_website_index == 5 %} selected="selected" {% endif %}>5</option>
+                  {% if error_website_index %}
+                  <div class="text-danger">{{ error_website_index }}</div>
+                  {% endif %}
+              </select>
+              {{ description_website_index }}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-geo-zone">{{ entry_geo_zone }}</label>
+            <div class="col-sm-10">
+              <select name="payment_shopier_geo_zone_id" id="input-geo-zone" class="form-control">
+                <option value="0">{{ text_all_zones }}</option>
+                {% for geo_zone in geo_zones %}
+                {% if geo_zone.geo_zone_id == payment_shopier_geo_zone_id %}
+                <option value="{{ geo_zone.geo_zone_id }}" selected="selected">{{ geo_zone.name }}</option>
+                {% else %}
+                <option value="{{ geo_zone.geo_zone_id }}">{{ geo_zone.name }}</option>
+                {% endif %}
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-status">{{ entry_status }}</label>
+            <div class="col-sm-10">
+              <select name="payment_shopier_status" id="input-status" class="form-control">
+                {% if payment_shopier_status %}
+                <option value="1" selected="selected">{{ text_enabled }}</option>
+                <option value="0">{{ text_disabled }}</option>
+                {% else %}
+                <option value="1">{{ text_enabled }}</option>
+                <option value="0" selected="selected">{{ text_disabled }}</option>
+                {% endif %}
+              </select>
+            </div>
+          </div>
+          <div class="form-group" >
+            <label class="col-sm-2 control-label" for="input-debug"></label>
+            <div class="col-sm-10" style="font-size:14px">
+            {{ entry_response_url }}
+            <span style="font-weight:bold">
+             {{ response_url }}
+            </span>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{{ footer }}

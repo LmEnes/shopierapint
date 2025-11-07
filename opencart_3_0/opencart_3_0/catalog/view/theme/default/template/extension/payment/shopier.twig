@@ -1,0 +1,27 @@
+<form name="shopierform" method="post" action="{{ payment_url }}">
+{% for key,value in params %} 
+    <input type="hidden" name="{{ key }}" value="{{ value }}">
+{% endfor %}
+</form>
+<fieldset id="payment">
+<div class="form-group shopier-payment-redirect" style="display:none">
+    <p>
+    {{ thank_you_choose }}
+    </p>
+    <p>
+    {{ please_wait }}
+    </p>
+</div>
+<div class="buttons shopier-payment-buttons">
+    <div class="pull-right">
+        <input type="button" value="{{ button_confirm }}" id="button-confirm" class="btn btn-primary" />
+    </div>
+</div>
+</fieldset>
+<script type="text/javascript">
+$('#button-confirm').bind('click', function() {
+	$('.shopier-payment-buttons').hide();
+	$('.shopier-payment-redirect').show();
+	document.shopierform.submit();
+});
+</script>
